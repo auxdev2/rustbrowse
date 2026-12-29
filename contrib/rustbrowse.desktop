@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=rustbrowse
+Comment=A tiny text-mode web browser with an ad filter
+Exec=rustbrowse-term
+Icon=rustbrowse
+Terminal=false
+Categories=Network;WebBrowser;
+Keywords=web;browser;text;terminal;
+StartupNotify=true
