@@ -1,0 +1,22 @@
+#!/bin/sh
+# Open rustbrowse in whichever terminal this desktop has.
+BROWSER="${RUSTBROWSE_BIN:-rustbrowse}"
+START="${1:-https://news.ycombinator.com}"
+
+if ! command -v "$BROWSER" >/dev/null 2>&1; then
+  echo "rustbrowse is not installed. Build it with: cargo install --path ."
+  exit 1
+fi
+
+for term in gnome-terminal konsole alacritty kitty foot xfce4-terminal mate-terminal tilix xterm; do
+  if command -v "$term" >/dev/null 2>&1; then
+    case "$term" in
+      gnome-terminal|tilix) exec "$term" -- "$BROWSER" "$START" ;;
+      kitty) exec "$term" "$BROWSER" "$START" ;;
+      *) exec "$term" -e "$BROWSER" "$START" ;;
+    esac
+  fi
+done
+
+echo "No terminal found. Run rustbrowse from your terminal directly."
+exit 1
