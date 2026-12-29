@@ -1,0 +1,16 @@
+[package]
+name = "rustbrowse"
+version = "0.1.0"
+edition = "2021"
+description = "A tiny text-mode web browser with a built-in ad and tracker filter"
+license = "MIT"
+repository = "https://github.com/auxdev2/rustbrowse"
+
+[dependencies]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
